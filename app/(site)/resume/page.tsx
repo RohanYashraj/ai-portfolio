@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Education, work experience, skills, certifications, and publications.",
   alternates: { canonical: "/resume" },
   openGraph: {
-    title: "Resume · Dr Rohan Yashraj Gupta",
+    title: "Resume · Dr. Rohan Yashraj Gupta",
     description:
       "Education, work experience, skills, certifications, and publications.",
     url: "/resume",
@@ -18,11 +18,117 @@ export const metadata: Metadata = {
   },
 };
 
-const PUB_LABELS: Record<Publication["type"], string> = {
-  paper: "Paper",
-  chapter: "Chapter",
-  presentation: "Presentation",
-};
+
+function ExternalIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden className="ml-1 inline-block -translate-y-px">
+      <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function PubTitle({ pub, className }: { pub: Publication; className?: string }) {
+  return pub.url ? (
+    <a
+      href={pub.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`font-medium leading-snug text-ink transition-colors hover:text-indigo ${className ?? ""}`}
+    >
+      {pub.title}
+      <ExternalIcon />
+    </a>
+  ) : (
+    <p className={`font-medium leading-snug text-ink ${className ?? ""}`}>{pub.title}</p>
+  );
+}
+
+function GroupHead({ title, count }: { title: string; count: number }) {
+  return (
+    <h3 className="mb-5 flex items-center gap-2.5 text-base font-semibold text-ink">
+      {title}
+      <span className="tnum rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted">
+        {count}
+      </span>
+    </h3>
+  );
+}
+
+// Publications are split by kind so each reads at the right density:
+// books/chapters as prominent rows, papers grouped under year headings,
+// and talks as a compact two-column grid of event cards.
+function Publications({ items }: { items: Publication[] }) {
+  const books = items.filter((p) => p.type === "chapter");
+  const papers = items.filter((p) => p.type === "paper");
+  const talks = items.filter((p) => p.type === "presentation");
+
+  const papersByYear = papers.reduce<[string, Publication[]][]>((acc, p) => {
+    const year = p.year ?? "Undated";
+    const last = acc[acc.length - 1];
+    if (last && last[0] === year) last[1].push(p);
+    else acc.push([year, [p]]);
+    return acc;
+  }, []);
+
+  return (
+    <div className="space-y-12">
+      {books.length > 0 && (
+        <div>
+          <GroupHead title="Books and chapters" count={books.length} />
+          <ul className="grid gap-3">
+            {books.map((pub) => (
+              <li key={pub._id} className="card flex items-start justify-between gap-6 p-5">
+                <div>
+                  <PubTitle pub={pub} className="text-lg" />
+                  {pub.venue && <p className="mt-1 text-sm text-muted">{pub.venue}</p>}
+                </div>
+                {pub.year && <span className="tnum shrink-0 text-sm text-muted">{pub.year}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {papers.length > 0 && (
+        <div>
+          <GroupHead title="Research papers" count={papers.length} />
+          <div className="space-y-8">
+            {papersByYear.map(([year, list]) => (
+              <div key={year} className="grid gap-3 sm:grid-cols-[4rem_1fr] sm:gap-6">
+                <p className="tnum text-sm font-semibold text-ink sm:pt-0.5">{year}</p>
+                <ul className="space-y-5">
+                  {list.map((pub) => (
+                    <li key={pub._id}>
+                      <PubTitle pub={pub} />
+                      {pub.venue && <p className="mt-1 text-sm text-muted">{pub.venue}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {talks.length > 0 && (
+        <div>
+          <GroupHead title="Conference talks" count={talks.length} />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {talks.map((pub) => (
+              <li key={pub._id} className="rounded-lg border border-line bg-surface p-4">
+                <p className="tnum text-xs font-medium text-muted">{pub.year}</p>
+                <p className="mt-1 font-medium leading-snug text-ink">
+                  {pub.title.replace(/^Speaker,\s*/i, "")}
+                </p>
+                {pub.venue && <p className="mt-1 text-sm text-muted">{pub.venue}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Section({
   id,
@@ -159,34 +265,8 @@ export default async function ResumePage() {
           )}
 
           {resume.publications.length > 0 && (
-            <Section id="publications" title="Publications and presentations">
-              <ul className="space-y-6">
-                {resume.publications.map((pub) => (
-                  <Entry
-                    key={pub._id}
-                    period={
-                      <>
-                        {pub.year}
-                        <span className="ml-2 sm:ml-0 sm:mt-0.5 sm:block">{PUB_LABELS[pub.type]}</span>
-                      </>
-                    }
-                  >
-                    {pub.url ? (
-                      <a
-                        href={pub.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block font-medium leading-snug text-ink underline decoration-line underline-offset-4 transition-colors hover:text-indigo hover:decoration-indigo"
-                      >
-                        {pub.title}
-                      </a>
-                    ) : (
-                      <p className="font-medium leading-snug text-ink">{pub.title}</p>
-                    )}
-                    {pub.venue && <p className="mt-0.5 text-[0.95rem] text-muted">{pub.venue}</p>}
-                  </Entry>
-                ))}
-              </ul>
+            <Section id="publications" title="Publications and talks">
+              <Publications items={resume.publications} />
             </Section>
           )}
 

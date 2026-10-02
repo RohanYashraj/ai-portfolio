@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": "/rss.xml" },
   },
   openGraph: {
-    title: "Blog · Dr Rohan Yashraj Gupta",
+    title: "Blog · Dr. Rohan Yashraj Gupta",
     description: "Notes on actuarial science, AI, and teaching.",
     url: "/blog",
     type: "website",

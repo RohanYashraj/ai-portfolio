@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Selected work across research, teaching, publications, and client engagements.",
   alternates: { canonical: "/highlights" },
   openGraph: {
-    title: "Highlights · Dr Rohan Yashraj Gupta",
+    title: "Highlights · Dr. Rohan Yashraj Gupta",
     description:
       "Selected work across research, teaching, publications, and client engagements.",
     url: "/highlights",

@@ -1,4 +1,4 @@
-# Dr Rohan Yashraj Gupta — Portfolio
+# Dr. Rohan Yashraj Gupta — Portfolio
 
 A CMS-driven personal portfolio: Next.js 16 (App Router, RSC, TypeScript strict,
 Turbopack), Tailwind v4, GSAP (hero orchestration, scroll reveals, count-ups),

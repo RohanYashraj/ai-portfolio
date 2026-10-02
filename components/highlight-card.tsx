@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { TrackedLink } from "./tracked-link";
 import { SmartImage } from "./smart-image";
 import { categoryLabel, formatMonthYear } from "@/lib/utils";
@@ -11,14 +12,16 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
       eventProperties={{ highlight_category: highlight.category }}
       className="card group flex h-full flex-col overflow-hidden transition-colors duration-200 hover:border-indigo/40"
     >
-      <div className="relative aspect-[3/2] overflow-hidden border-b border-line bg-surface-2">
-        <SmartImage
-          image={highlight.coverImage}
-          fill
-          sizes="(max-width: 768px) 100vw, 380px"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-        />
-      </div>
+      <ViewTransition name={`highlight-${highlight.slug}`} share="morph">
+        <div className="relative aspect-[3/2] overflow-hidden border-b border-line bg-surface-2">
+          <SmartImage
+            image={highlight.coverImage}
+            fill
+            sizes="(max-width: 768px) 100vw, 380px"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
+      </ViewTransition>
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
           <span className="text-sm font-medium text-muted">

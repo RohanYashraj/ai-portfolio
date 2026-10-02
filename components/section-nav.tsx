@@ -28,10 +28,18 @@ export function SectionNav({ items }: { items: Item[] }) {
       threshold: [0, 1],
     });
     update();
+    // The browser's initial jump to a #hash can land after mount without any
+    // heading crossing the band, so re-check once it has settled.
+    const settle = window.setTimeout(update, 300);
+    window.addEventListener("hashchange", update);
     // Observe each section's heading: it crosses the band edge exactly when
     // its section becomes (or stops being) the current one.
     els.forEach((el) => observer.observe(el.firstElementChild ?? el));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(settle);
+      window.removeEventListener("hashchange", update);
+    };
   }, [items]);
 
   return (

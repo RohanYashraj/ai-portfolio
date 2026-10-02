@@ -39,34 +39,38 @@
 }
 
 :root {
-  --bg: #fbfbfb;
+  /* Light: cool professional neutrals, one deep corporate blue. */
+  --bg: #f7f8fa;
   --surface: #ffffff;
-  --surface-2: #f3f3f4;
-  --ink: #111113;
-  --muted: #6e6e73;
-  --indigo: #1e63e9;
-  --indigo-ink: #1550c8;
-  --indigo-soft: #eaf0fe;
-  --indigo-solid: #1e63e9;
-  --line: #e6e6e8;
-  --outline: #e6e6e8;
-  --shadow-card: 0 1px 2px rgb(17 17 19 / 0.06), 0 8px 24px rgb(17 17 19 / 0.06);
+  --surface-2: #f0f2f5;
+  --ink: #15171c;
+  --muted: #5c6370;
+  --indigo: #2453c9;
+  --indigo-ink: #1b43a8;
+  --indigo-soft: #e9effc;
+  --indigo-solid: #2453c9;
+  --line: #e2e5ea;
+  --outline: #e2e5ea;
+  --shadow-card: 0 1px 2px rgb(21 23 28 / 0.05), 0 8px 24px rgb(21 23 28 / 0.06);
+  --shadow-float: 0 1px 2px rgb(21 23 28 / 0.04), 0 10px 30px rgb(21 23 28 / 0.08);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0b0b0c;
-  --surface: #151517;
-  --surface-2: #1c1c1f;
-  --ink: #f5f5f7;
-  --muted: #9a9aa0;
-  --indigo: #4f8cff;
-  --indigo-ink: #7aa9ff;
-  --indigo-soft: #16213a;
-  --indigo-solid: #2a5fe0;
-  --line: #26262a;
-  --outline: #26262a;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.4);
+  /* Dark: soft slate rather than near-black, so long reads are easier. */
+  --bg: #17191e;
+  --surface: #1e2127;
+  --surface-2: #262a31;
+  --ink: #e6e8ec;
+  --muted: #9aa1ad;
+  --indigo: #7ea3ff;
+  --indigo-ink: #a3bdff;
+  --indigo-soft: #212c45;
+  --indigo-solid: #3a64d8;
+  --line: #2d3139;
+  --outline: #2d3139;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
 
@@ -131,6 +135,7 @@ a {
 }
 .btn-primary:hover {
   color: #ffffff;
+  background-color: color-mix(in srgb, var(--indigo-solid) 88%, #000);
 }
 
 /* ── Surfaces ───────────────────────────────────────────────────────────── */
@@ -235,6 +240,17 @@ a {
   --sh-comment: var(--muted);
 }
 
+/* ── View transitions (route crossfade + shared highlight image morph) ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* ── Motion safety ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -242,5 +258,10 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

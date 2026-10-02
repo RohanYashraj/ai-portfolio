@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { TrackedLink } from "@/components/tracked-link";
 import { CountUp } from "@/components/count-up";
@@ -54,19 +55,21 @@ function HighlightTile({ highlight, lead }: { highlight: Highlight; lead?: boole
       eventProperties={{ highlight_category: highlight.category, placement: "homepage" }}
       className="card group flex h-full flex-col overflow-hidden transition-colors duration-200 hover:border-indigo/40"
     >
-      <div
-        className={cx(
-          "relative overflow-hidden border-b border-line bg-surface-2",
-          lead ? "aspect-[16/10] lg:aspect-auto lg:flex-1" : "aspect-[16/9]",
-        )}
-      >
-        <SmartImage
-          image={highlight.coverImage}
-          fill
-          sizes={lead ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 1024px) 100vw, 440px"}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-        />
-      </div>
+      <ViewTransition name={`highlight-${highlight.slug}`} share="morph">
+        <div
+          className={cx(
+            "relative overflow-hidden border-b border-line bg-surface-2",
+            lead ? "aspect-[16/10] lg:aspect-auto lg:flex-1" : "aspect-[16/9]",
+          )}
+        >
+          <SmartImage
+            image={highlight.coverImage}
+            fill
+            sizes={lead ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 1024px) 100vw, 440px"}
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
+      </ViewTransition>
       <div className={cx("flex flex-col", lead ? "p-6 sm:p-7" : "p-5")}>
         <div className="flex items-center justify-between gap-3 text-sm text-muted">
           <span className="font-medium">{categoryLabel(highlight.category)}</span>
@@ -120,7 +123,7 @@ export default async function HomePage() {
       <JsonLd data={profilePageLd} />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="mx-auto flex w-full max-w-6xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[calc(100dvh-4rem-9rem)] lg:py-12">
+      <section className="mx-auto flex w-full max-w-6xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[calc(100dvh-4.25rem-9rem)] lg:py-12">
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <HeroReveal>
             <p className="text-lg font-medium text-muted">{greeting}</p>

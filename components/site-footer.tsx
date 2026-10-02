@@ -42,7 +42,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <p className="tnum">
             © {year} {settings.siteTitle}
           </p>
-          <BackToTop />
+          <div className="flex items-center gap-6">
+            <Link href="/studio" className="transition-colors hover:text-ink">
+              Studio
+            </Link>
+            <BackToTop />
+          </div>
         </div>
       </div>
     </footer>

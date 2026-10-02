@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // upload whose progress patch then targets an undefined `_upload` value
   // ("Cannot apply deep operations on primitive values"). See sanity-io/sanity#9764.
   reactStrictMode: false,
+  experimental: {
+    // Native View Transitions for route changes (crossfade + shared-image morph).
+    viewTransition: true,
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },

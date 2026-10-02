@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { RichText } from "@/components/portable-text";
@@ -85,15 +86,17 @@ export default async function HighlightPage({
       <p className="mt-4 text-lg leading-relaxed text-muted">{highlight.summary}</p>
 
       {highlight.coverImage && (
-        <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-surface-2">
-          <SmartImage
-            image={highlight.coverImage}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
-          />
-        </div>
+        <ViewTransition name={`highlight-${highlight.slug}`} share="morph">
+          <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-surface-2">
+            <SmartImage
+              image={highlight.coverImage}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
+        </ViewTransition>
       )}
 
       <div className="mt-10">

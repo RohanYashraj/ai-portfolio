@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
@@ -16,7 +17,7 @@ export default async function SiteLayout({
       <JsonLd data={identityLd(author)} />
       <SiteHeader siteTitle={settings.siteTitle} navLinks={settings.navLinks} />
       <main id="main" className="flex-1">
-        {children}
+        <ViewTransition>{children}</ViewTransition>
       </main>
       <SiteFooter settings={settings} />
     </>

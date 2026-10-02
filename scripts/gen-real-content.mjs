@@ -1,4 +1,4 @@
-// Generates sanity/real-content.ndjson from Dr Rohan Yashraj Gupta's real CV
+// Generates sanity/real-content.ndjson from Dr. Rohan Yashraj Gupta's real CV
 // (sourced from github.com/RohanYashraj/rohanyashraj.github.io data files).
 // Reuses existing document _ids so `sanity dataset import --replace` updates the
 // placeholder seed in place. Preserves the uploaded profile photo asset ref.
@@ -29,7 +29,7 @@ const docs = [];
 docs.push({
   _id: "author",
   _type: "author",
-  name: "Dr Rohan Yashraj Gupta",
+  name: "Dr. Rohan Yashraj Gupta",
   credentials: "FIA, FIAI",
   roleTitle: "Actuarial Data Scientist, Accenture",
   email: "rohanyashraj@gmail.com",
@@ -39,7 +39,7 @@ docs.push({
     "https://scholar.google.com/",
   ],
   bio: pt(
-    "Dr Rohan Yashraj Gupta is a qualified General Insurance actuary (FIA, FIAI) and data scientist. He holds a PhD in Actuarial Science on fraud detection in insurance from the Sri Sathya Sai Institute of Higher Learning.",
+    "Dr. Rohan Yashraj Gupta is a qualified General Insurance actuary (FIA, FIAI) and data scientist. He holds a PhD in Actuarial Science on fraud detection in insurance from the Sri Sathya Sai Institute of Higher Learning.",
     "Across nine years he has worked over health, crop, life and motor insurance — pricing, reserving, experience studies, and machine-learning fraud detection — most recently transitioning Excel raters to Python on the hyperexponential platform at Accenture. He has authored ten research papers and chapters and spoken at thirteen international conferences.",
   ),
 });
@@ -55,7 +55,7 @@ docs.push({
     "I price risk, detect insurance fraud with machine learning, and build the models and platforms that put them into production.",
   profileImage: {
     _type: "image",
-    alt: "Dr Rohan Yashraj Gupta",
+    alt: "Dr. Rohan Yashraj Gupta",
     asset: { _type: "reference", _ref: PROFILE_IMAGE_REF },
   },
   marqueeItems: [
@@ -82,7 +82,7 @@ docs.push({
   ],
   footerNote: "Actuary · Data Scientist",
   seo: {
-    metaTitle: "Dr Rohan Yashraj Gupta — Actuary & Data Scientist",
+    metaTitle: "Dr. Rohan Yashraj Gupta — Actuary & Data Scientist",
     metaDescription:
       "Qualified GI actuary (FIA, FIAI) and data scientist. PhD in Actuarial Science on insurance fraud detection. Pricing, machine learning, and research.",
   },

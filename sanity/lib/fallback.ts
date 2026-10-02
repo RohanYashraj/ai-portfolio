@@ -1,4 +1,4 @@
-// Local seed content — real facts about Dr Rohan Yashraj Gupta plus clearly
+// Local seed content — real facts about Dr. Rohan Yashraj Gupta plus clearly
 // marked [placeholders] for specifics that are unknown. Used to render the site
 // before a Sanity project exists, and exported to NDJSON by scripts/seed (see
 // scripts/export-seed.ts). Do NOT invent papers, awards, or publications here.
@@ -59,7 +59,7 @@ export const fallbackSiteSettings: SiteSettings = {
   heroGreeting: "Hello, I'm",
   heroStatement:
     "I price risk, detect insurance fraud with machine learning, and teach the next generation of actuaries.",
-  profileImage: img("/placeholders/profile.svg", "Portrait of Dr Rohan Yashraj Gupta"),
+  profileImage: img("/placeholders/profile.svg", "Portrait of Dr. Rohan Yashraj Gupta"),
   primaryCtaLabel: "Contact",
   secondaryCtaLabel: "Resume",
   resumePdfUrl: null,
@@ -77,7 +77,7 @@ export const fallbackSiteSettings: SiteSettings = {
   ],
   footerNote: "Built with Next.js and Sanity.",
   seo: {
-    metaTitle: "Dr Rohan Yashraj Gupta, Actuary, Researcher, Educator",
+    metaTitle: "Dr. Rohan Yashraj Gupta, Actuary, Researcher, Educator",
     metaDescription:
       "Actuarial Associate Principal at Accenture, Adjunct Professor at SSSIA, and holder of India's first PhD in Actuarial Science.",
   },
@@ -85,11 +85,11 @@ export const fallbackSiteSettings: SiteSettings = {
 
 // --- Author ------------------------------------------------------------------
 export const fallbackAuthor: Author = {
-  name: "Dr Rohan Yashraj Gupta",
+  name: "Dr. Rohan Yashraj Gupta",
   credentials: "FIA, FIAI",
   roleTitle: "Actuarial Associate Principal, Accenture",
   email: "rohanyashraj@gmail.com",
-  photo: img("/placeholders/profile.svg", "Portrait of Dr Rohan Yashraj Gupta"),
+  photo: img("/placeholders/profile.svg", "Portrait of Dr. Rohan Yashraj Gupta"),
   sameAs: [
     "https://www.linkedin.com/in/rohanyashraj",
     "https://scholar.google.com/",
