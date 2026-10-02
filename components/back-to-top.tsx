@@ -5,7 +5,7 @@ export function BackToTop({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-indigo ${className}`}
+      className={`inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-indigo ${className}`}
     >
       Back to top
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>

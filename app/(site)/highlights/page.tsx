@@ -23,9 +23,9 @@ export default async function HighlightsPage() {
     <>
       <PageHeader
         title="Highlights"
-        intro="Research, teaching, publications, and client engagements. Filter by category below."
+        intro="Books, research, workshops, and client engagements."
       />
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+      <section className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-12">
         <HighlightsGrid highlights={highlights} />
       </section>
     </>

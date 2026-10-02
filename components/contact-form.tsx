@@ -13,7 +13,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="btn-primary inline-flex items-center rounded-full px-6 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+      className="btn-primary inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 disabled:opacity-60"
     >
       {pending ? "Sending…" : "Send message"}
     </button>
@@ -21,7 +21,7 @@ function SubmitButton() {
 }
 
 const fieldBase =
-  "w-full rounded-lg border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus-visible:outline-2 focus-visible:outline-indigo";
+  "w-full rounded-lg border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted transition-colors hover:border-ink/25 focus:outline-none focus-visible:outline-2 focus-visible:outline-indigo";
 
 export function ContactForm() {
   const [state, formAction] = useActionState(submitContact, initial);
@@ -30,9 +30,9 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-lg border border-indigo/30 bg-wash p-6 text-ink"
+        className="rounded-lg border border-indigo/30 bg-indigo-soft p-6 text-ink"
       >
-        <p className="font-display text-lg">Message sent</p>
+        <p className="font-display text-lg font-semibold">Message sent</p>
         <p className="mt-1 text-sm text-ink">{state.message}</p>
       </div>
     );

@@ -53,7 +53,7 @@ export default async function HighlightPage({
   if (!highlight) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
       <JsonLd data={highlightLd(highlight)} />
       <JsonLd
         data={breadcrumbLd([
@@ -70,22 +70,22 @@ export default async function HighlightPage({
         ← All highlights
       </Link>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="mt-8 flex flex-wrap items-center gap-3">
         <span className="inline-flex items-center rounded-full border border-line px-2.5 py-1 text-xs text-muted">
           {categoryLabel(highlight.category)}
         </span>
-        <time className="tnum text-xs text-muted" dateTime={highlight.date}>
+        <time className="tnum text-sm text-muted" dateTime={highlight.date}>
           {formatFullDate(highlight.date)}
         </time>
       </div>
 
-      <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">
+      <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
         {highlight.title}
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-slate">{highlight.summary}</p>
+      <p className="mt-4 text-lg leading-relaxed text-muted">{highlight.summary}</p>
 
       {highlight.coverImage && (
-        <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-lg border border-line bg-wash">
+        <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-surface-2">
           <SmartImage
             image={highlight.coverImage}
             fill
@@ -105,7 +105,7 @@ export default async function HighlightPage({
           {highlight.gallery.map((img, i) => (
             <div
               key={i}
-              className="relative aspect-[3/2] overflow-hidden rounded-lg border border-line bg-wash"
+              className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-surface-2"
             >
               <SmartImage
                 image={img}

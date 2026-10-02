@@ -16,7 +16,7 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
           image={highlight.coverImage}
           fill
           sizes="(max-width: 768px) 100vw, 380px"
-          className="object-cover"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -24,11 +24,11 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
           <span className="text-sm font-medium text-muted">
             {categoryLabel(highlight.category)}
           </span>
-          <time className="tnum text-xs text-muted" dateTime={highlight.date}>
+          <time className="tnum text-sm text-muted" dateTime={highlight.date}>
             {formatMonthYear(highlight.date)}
           </time>
         </div>
-        <h3 className="font-display text-lg font-semibold leading-snug text-ink">
+        <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
           {highlight.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">

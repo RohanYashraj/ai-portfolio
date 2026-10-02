@@ -49,7 +49,7 @@ export function HighlightsGrid({ highlights }: { highlights: Highlight[] }) {
       </div>
 
       {filtered.length === 0 && (
-        <p className="py-16 text-center text-sm text-slate">
+        <p className="py-16 text-center text-sm text-muted">
           Nothing here yet in this category.
         </p>
       )}

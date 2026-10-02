@@ -89,16 +89,19 @@ export function SocialLinks({
 
   if (variant === "labels") {
     return (
-      <ul className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
+      <ul className={`space-y-2 text-sm ${className}`}>
         {links.map((s) => (
           <li key={s.platform + s.url}>
             <a
               href={s.url}
               target={s.platform === "email" ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-indigo"
+              className="group inline-flex items-center gap-2.5 text-ink transition-colors hover:text-indigo"
               onClick={() => posthog.capture("social_link_clicked", { platform: s.platform, variant: "labels" })}
             >
+              <span className="text-muted transition-colors group-hover:text-indigo">
+                <Icon platform={s.platform} />
+              </span>
               {LABELS[s.platform]}
             </a>
           </li>
@@ -108,7 +111,7 @@ export function SocialLinks({
   }
 
   return (
-    <ul className={`flex items-center gap-2.5 ${className}`}>
+    <ul className={`flex items-center gap-1 ${className}`}>
       {links.map((s) => (
         <li key={s.platform + s.url}>
           <a
@@ -116,7 +119,7 @@ export function SocialLinks({
             target={s.platform === "email" ? undefined : "_blank"}
             rel="noopener noreferrer"
             aria-label={LABELS[s.platform]}
-            className="grid h-11 w-11 place-items-center rounded-full border border-line text-muted transition-colors hover:border-indigo hover:text-indigo"
+            className="grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink"
             onClick={() => posthog.capture("social_link_clicked", { platform: s.platform, variant: "icons" })}
           >
             <Icon platform={s.platform} />

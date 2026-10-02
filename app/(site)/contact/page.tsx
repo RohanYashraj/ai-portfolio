@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { ContactForm } from "@/components/contact-form";
-import { getAuthor } from "@/sanity/lib/queries";
+import { SocialLinks } from "@/components/social-links";
+import { getAuthor, getSiteSettings } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,29 +17,41 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const author = await getAuthor();
+  const [author, settings] = await Promise.all([getAuthor(), getSiteSettings()]);
+  // Email is shown on its own above; list the remaining profiles.
+  const profiles = settings.socialLinks.filter((s) => s.platform !== "email");
   return (
     <>
       <PageHeader
         title="Contact"
-        intro="For actuarial work, teaching, speaking, or publishing enquiries."
+        intro="For actuarial work, AI projects, teaching, speaking, or publishing enquiries."
       />
-      <section className="mx-auto grid max-w-4xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1fr_1.4fr]">
-        <div>
-          <p className="text-sm leading-relaxed text-slate">
-            Fill in the form and I&apos;ll reply by email. You can also write to me
-            directly.
-          </p>
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-24 pt-12 sm:px-8 sm:pt-16 md:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div className="space-y-10">
           {author.email && (
-            <a
-              href={`mailto:${author.email}`}
-              className="mt-4 inline-block font-mono text-sm text-indigo underline decoration-line underline-offset-4 hover:decoration-indigo"
-            >
-              {author.email}
-            </a>
+            <div>
+              <p className="label mb-2">Email</p>
+              <a
+                href={`mailto:${author.email}`}
+                className="text-lg font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-indigo hover:decoration-indigo"
+              >
+                {author.email}
+              </a>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                Or use the form. I reply to every message by email.
+              </p>
+            </div>
+          )}
+          {profiles.length > 0 && (
+            <div>
+              <p className="label mb-3">Profiles</p>
+              <SocialLinks links={profiles} variant="labels" />
+            </div>
           )}
         </div>
-        <ContactForm />
+        <div className="card p-6 sm:p-8">
+          <ContactForm />
+        </div>
       </section>
     </>
   );

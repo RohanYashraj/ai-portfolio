@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
+import { SectionNav } from "@/components/section-nav";
 import { getResume, getSiteSettings } from "@/sanity/lib/queries";
 import type { Publication } from "@/sanity/lib/types";
 
@@ -33,12 +34,31 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="border-t border-line py-12 first:border-t-0">
-      <h2 className="section-heading mb-8 text-3xl sm:text-4xl">{title}</h2>
-      <div>{children}</div>
+    <section id={id} className="border-t border-line py-12 first:border-t-0 first:pt-0 sm:py-14">
+      <h2 className="section-heading mb-8 text-3xl">{title}</h2>
+      {children}
     </section>
   );
 }
+
+// Entry row: period in a fixed left column on wider screens, stacked on mobile.
+function Entry({
+  period,
+  children,
+}: {
+  period?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="grid gap-1 sm:grid-cols-[10.5rem_1fr] sm:gap-8">
+      <span className="tnum pt-0.5 text-sm text-muted">{period}</span>
+      <div>{children}</div>
+    </li>
+  );
+}
+
+const span = (start?: string, end?: string) =>
+  [start, end].filter(Boolean).join(" - ");
 
 export default async function ResumePage() {
   const [resume, settings] = await Promise.all([
@@ -46,156 +66,167 @@ export default async function ResumePage() {
     getSiteSettings(),
   ]);
 
+  const sections = [
+    { id: "experience", label: "Experience", show: resume.experience.length > 0 },
+    { id: "education", label: "Education", show: resume.education.length > 0 },
+    { id: "certifications", label: "Certifications", show: resume.credentials.length > 0 },
+    { id: "publications", label: "Publications", show: resume.publications.length > 0 },
+    { id: "skills", label: "Skills", show: resume.skillGroups.length > 0 },
+    { id: "milestones", label: "Milestones", show: resume.milestones.length > 0 },
+  ].filter((s) => s.show);
+
   return (
     <>
       <PageHeader
         title="Resume"
-        intro="Education, experience, credentials, and publications. The full record."
-      />
-
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        intro="Experience, education, credentials, and publications."
+      >
         {settings.resumePdfUrl && (
-          <div className="flex justify-end py-6">
-            <a
-              href={settings.resumePdfUrl}
-              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-indigo hover:text-indigo"
-              download
-            >
-              Download PDF ↓
-            </a>
-          </div>
+          <a
+            href={settings.resumePdfUrl}
+            className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+            download
+          >
+            Download PDF
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
         )}
+      </PageHeader>
 
-        <Section id="education" title="Education">
-          <ul className="space-y-6">
-            {resume.education.map((e) => (
-              <li key={e._id}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="font-display text-lg text-ink">{e.qualification}</h3>
-                  <span className="font-mono text-xs text-slate tnum">
-                    {[e.start, e.end].filter(Boolean).join(" - ")}
-                  </span>
-                </div>
-                <p className="text-sm text-slate">
-                  {[e.institution, e.field].filter(Boolean).join(" · ")}
-                </p>
-                {e.note && <p className="mt-1 text-sm text-slate">{e.note}</p>}
-              </li>
-            ))}
-          </ul>
-        </Section>
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 pb-24 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[11rem_1fr] lg:gap-16">
+        <aside className="hidden lg:block">
+          <SectionNav items={sections.map(({ id, label }) => ({ id, label }))} />
+        </aside>
 
-        <Section id="experience" title="Experience">
-          <ol className="relative space-y-8 border-l border-line pl-6">
-            {resume.experience.map((x) => (
-              <li key={x._id} className="relative">
-                <span
-                  className="absolute left-[-27px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-indigo"
-                  aria-hidden
-                />
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="font-display text-lg text-ink">{x.role}</h3>
-                  <span className="font-mono text-xs text-slate tnum">
-                    {[x.start, x.end].filter(Boolean).join(" - ")}
-                  </span>
-                </div>
-                <p className="text-sm text-slate">
-                  {[x.org, x.location].filter(Boolean).join(" · ")}
-                </p>
-                {x.bullets && x.bullets.length > 0 && (
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-slate">
-                    {x.bullets.map((b, i) => (
-                      <li key={i}>{b}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Section>
+        <div className="min-w-0 max-w-3xl">
+          {resume.experience.length > 0 && (
+            <Section id="experience" title="Experience">
+              <ol className="space-y-10">
+                {resume.experience.map((x) => (
+                  <Entry key={x._id} period={span(x.start, x.end)}>
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+                      {x.role}
+                    </h3>
+                    <p className="mt-0.5 text-[0.95rem] text-muted">
+                      {[x.org, x.location].filter(Boolean).join(", ")}
+                    </p>
+                    {x.bullets && x.bullets.length > 0 && (
+                      <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[0.95rem] leading-relaxed text-muted marker:text-line">
+                        {x.bullets.map((b, i) => (
+                          <li key={i}>{b}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </Entry>
+                ))}
+              </ol>
+            </Section>
+          )}
 
-        <Section id="milestones" title="Milestones">
-          <ul className="space-y-4">
-            {resume.milestones.map((m) => (
-              <li key={m._id} className="flex gap-4">
-                <span className="w-14 shrink-0 font-mono text-sm text-indigo tnum">
-                  {m.year}
-                </span>
-                <div>
-                  <h3 className="text-ink">{m.title}</h3>
-                  {m.description && (
-                    <p className="text-sm text-slate">{m.description}</p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Section>
+          {resume.education.length > 0 && (
+            <Section id="education" title="Education">
+              <ul className="space-y-8">
+                {resume.education.map((e) => (
+                  <Entry key={e._id} period={span(e.start, e.end)}>
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+                      {e.qualification}
+                    </h3>
+                    <p className="mt-0.5 text-[0.95rem] text-muted">
+                      {[e.institution, e.field].filter(Boolean).join(", ")}
+                    </p>
+                    {e.note && (
+                      <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{e.note}</p>
+                    )}
+                  </Entry>
+                ))}
+              </ul>
+            </Section>
+          )}
 
-        <Section id="skills" title="Skills">
-          <div className="space-y-6">
-            {resume.skillGroups.map((g) => (
-              <div key={g._id}>
-                <h3 className="mb-2 text-sm font-medium text-ink">{g.groupName}</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {g.skills.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded-full border border-line px-3.5 py-1 text-sm text-ink"
-                    >
-                      {s}
-                    </li>
-                  ))}
-                </ul>
+          {resume.credentials.length > 0 && (
+            <Section id="certifications" title="Certifications and fellowships">
+              <ul className="space-y-5">
+                {resume.credentials.map((c) => (
+                  <Entry key={c._id} period={c.year}>
+                    <p className="font-medium text-ink">{c.name}</p>
+                    {c.issuer && <p className="text-[0.95rem] text-muted">{c.issuer}</p>}
+                  </Entry>
+                ))}
+              </ul>
+            </Section>
+          )}
+
+          {resume.publications.length > 0 && (
+            <Section id="publications" title="Publications and presentations">
+              <ul className="space-y-6">
+                {resume.publications.map((pub) => (
+                  <Entry
+                    key={pub._id}
+                    period={
+                      <>
+                        {pub.year}
+                        <span className="ml-2 sm:ml-0 sm:mt-0.5 sm:block">{PUB_LABELS[pub.type]}</span>
+                      </>
+                    }
+                  >
+                    {pub.url ? (
+                      <a
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block font-medium leading-snug text-ink underline decoration-line underline-offset-4 transition-colors hover:text-indigo hover:decoration-indigo"
+                      >
+                        {pub.title}
+                      </a>
+                    ) : (
+                      <p className="font-medium leading-snug text-ink">{pub.title}</p>
+                    )}
+                    {pub.venue && <p className="mt-0.5 text-[0.95rem] text-muted">{pub.venue}</p>}
+                  </Entry>
+                ))}
+              </ul>
+            </Section>
+          )}
+
+          {resume.skillGroups.length > 0 && (
+            <Section id="skills" title="Skills">
+              <div className="grid gap-8 sm:grid-cols-2">
+                {resume.skillGroups.map((g) => (
+                  <div key={g._id}>
+                    <h3 className="mb-3 text-sm font-semibold text-ink">{g.groupName}</h3>
+                    <ul className="flex flex-wrap gap-2">
+                      {g.skills.map((s) => (
+                        <li
+                          key={s}
+                          className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink"
+                        >
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </Section>
+            </Section>
+          )}
 
-        <Section id="certifications" title="Certifications & Fellowships">
-          <ul className="space-y-3">
-            {resume.credentials.map((c) => (
-              <li key={c._id} className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <span className="text-ink">
-                  {c.name}
-                  {c.issuer && <span className="text-slate"> · {c.issuer}</span>}
-                </span>
-                <span className="font-mono text-xs text-slate tnum">{c.year}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="publications" title="Publications & Presentations">
-          <ul className="space-y-4">
-            {resume.publications.map((pub) => (
-              <li key={pub._id} className="flex gap-4">
-                <span className="mt-0.5 shrink-0 rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">
-                  {PUB_LABELS[pub.type]}
-                </span>
-                <div>
-                  {pub.url ? (
-                    <a
-                      href={pub.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-indigo"
-                    >
-                      {pub.title}
-                    </a>
-                  ) : (
-                    <span className="text-ink">{pub.title}</span>
-                  )}
-                  <p className="text-sm text-slate tnum">
-                    {[pub.venue, pub.year].filter(Boolean).join(" · ")}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <div className="h-16" />
+          {resume.milestones.length > 0 && (
+            <Section id="milestones" title="Milestones">
+              <ul className="space-y-6">
+                {resume.milestones.map((m) => (
+                  <Entry key={m._id} period={m.year}>
+                    <p className="font-medium text-ink">{m.title}</p>
+                    {m.description && (
+                      <p className="mt-0.5 text-[0.95rem] leading-relaxed text-muted">{m.description}</p>
+                    )}
+                  </Entry>
+                ))}
+              </ul>
+            </Section>
+          )}
+        </div>
       </div>
     </>
   );

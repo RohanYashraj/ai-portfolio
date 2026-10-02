@@ -8,33 +8,39 @@ export function PostCard({ post }: { post: Post }) {
       href={`/blog/${post.slug}`}
       eventName="blog_post_opened"
       eventProperties={{ has_tags: Boolean(post.tags?.length) }}
-      className="group block border-t border-line py-8 transition-colors first:border-t-0 hover:bg-wash/40"
+      className="group grid gap-2 border-b border-line py-9 md:grid-cols-[10rem_1fr_auto] md:items-baseline md:gap-8"
     >
-      <div className="grid gap-3 md:grid-cols-[140px_1fr]">
-        <time
-          className="font-mono text-xs text-slate tnum md:pt-1"
-          dateTime={post.publishedAt}
-        >
-          {formatMonthYear(post.publishedAt)}
-        </time>
-        <div>
-          <h2 className="font-display text-xl leading-snug text-ink transition-colors group-hover:text-indigo">
-            {post.title}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate">
-            {post.excerpt}
-          </p>
-          {post.tags && post.tags.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <li key={tag} className="text-xs text-muted">
-                  #{tag}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+      <time className="tnum text-sm text-muted" dateTime={post.publishedAt}>
+        {formatMonthYear(post.publishedAt)}
+      </time>
+      <div>
+        <h2 className="font-display text-2xl font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
+          {post.title}
+        </h2>
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted">{post.excerpt}</p>
+        {post.tags && post.tags.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {post.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs text-muted"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden
+        className="hidden text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-indigo md:block"
+      >
+        <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </TrackedLink>
   );
 }

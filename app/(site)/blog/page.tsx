@@ -26,9 +26,9 @@ export default async function BlogPage() {
         title="Blog"
         intro="Notes on actuarial science, machine learning, and teaching."
       />
-      <section className="mx-auto max-w-4xl px-5 py-8 sm:px-8">
+      <section className="mx-auto max-w-6xl px-5 pb-24 pt-4 sm:px-8">
         {posts.length === 0 ? (
-          <p className="py-16 text-center text-sm text-slate">
+          <p className="py-16 text-center text-sm text-muted">
             No posts yet. Check back soon.
           </p>
         ) : (

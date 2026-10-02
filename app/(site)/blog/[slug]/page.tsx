@@ -60,7 +60,7 @@ export default async function PostPage({
   const minutes = readingTime(post.body);
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
       <JsonLd data={blogPostingLd(post)} />
       <JsonLd
         data={breadcrumbLd([
@@ -77,7 +77,7 @@ export default async function PostPage({
         ← All posts
       </Link>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-slate">
+      <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-muted">
         <time className="tnum" dateTime={post.publishedAt}>
           {formatFullDate(post.publishedAt)}
         </time>
@@ -85,13 +85,13 @@ export default async function PostPage({
         <span className="tnum">{minutes} min read</span>
       </div>
 
-      <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">
+      <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
         {post.title}
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-slate">{post.excerpt}</p>
+      <p className="mt-4 text-lg leading-relaxed text-muted">{post.excerpt}</p>
 
       {post.coverImage && (
-        <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-lg border border-line bg-wash">
+        <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-surface-2">
           <SmartImage
             image={post.coverImage}
             fill
@@ -111,9 +111,9 @@ export default async function PostPage({
           {post.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-line px-3 py-1 font-mono text-xs text-slate"
+              className="rounded-full bg-surface-2 px-3 py-1 text-xs text-muted"
             >
-              #{tag}
+              {tag}
             </li>
           ))}
         </ul>
@@ -129,10 +129,10 @@ export default async function PostPage({
                   href={`/blog/${rp.slug}`}
                   className="group block"
                 >
-                  <h3 className="font-display text-lg text-ink transition-colors group-hover:text-indigo">
+                  <h3 className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-indigo">
                     {rp.title}
                   </h3>
-                  <p className="text-sm text-slate">{rp.excerpt}</p>
+                  <p className="text-sm text-muted">{rp.excerpt}</p>
                 </Link>
               </li>
             ))}
