@@ -115,7 +115,7 @@ export function SiteHeader({
           <div className="flex h-14 items-center justify-between gap-3 pl-5 pr-2 sm:pl-6">
             <Link
               href="/"
-              className="min-w-0 truncate font-display text-[1.05rem] font-semibold tracking-tight text-ink"
+              className="min-w-0 truncate font-display text-[1.15rem] font-medium tracking-tight text-ink"
             >
               <span className="sm:hidden">{firstName}</span>
               <span className="hidden sm:inline md:hidden lg:inline">{fullName}</span>

@@ -10,7 +10,7 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
       href={`/highlights/${highlight.slug}`}
       eventName="highlight_opened"
       eventProperties={{ highlight_category: highlight.category }}
-      className="card group flex h-full flex-col overflow-hidden transition-colors duration-200 hover:border-indigo/40"
+      className="card card-link group flex h-full flex-col overflow-hidden"
     >
       <ViewTransition name={`highlight-${highlight.slug}`} share="morph">
         <div className="relative aspect-[3/2] overflow-hidden border-b border-line bg-surface-2">
@@ -31,7 +31,7 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
             {formatMonthYear(highlight.date)}
           </time>
         </div>
-        <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
+        <h3 className="font-display text-lg font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
           {highlight.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
