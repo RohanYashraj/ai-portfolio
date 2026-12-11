@@ -20,15 +20,19 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 export function SiteHeader({
   siteTitle,
   navLinks,
-  socialLinks = [],
+  socialLinks,
 }: {
   siteTitle: string;
   navLinks: LinkItem[];
-  socialLinks?: SocialLink[];
+  socialLinks?: SocialLink[] | null;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const hiddenRef = useRef(false);
+  useEffect(() => {
+    hiddenRef.current = hidden;
+  }, [hidden]);
   const [scrolled, setScrolled] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -45,19 +49,30 @@ export function SiteHeader({
     setHidden(false);
   }, [pathname]);
 
-  // Hide on scroll down, show on scroll up. Small movements are ignored so
-  // the header doesn't flicker, and it always shows near the top of the page.
+  // Hide on scroll down, show on scroll up. Movement is measured from the
+  // last turning point, so slow scrolling still adds up, and the header stays
+  // put near the top of the page or while focus is inside it.
   useEffect(() => {
-    let last = window.scrollY;
+    let anchor = window.scrollY;
     let ticking = false;
     const update = () => {
       ticking = false;
       const y = window.scrollY;
       setScrolled(y > 8);
-      if (y < 96) setHidden(false);
-      else if (y - last > 6) setHidden(true);
-      else if (last - y > 6) setHidden(false);
-      last = y;
+      const focusInside = shellRef.current?.contains(document.activeElement) ?? false;
+      if (y < 96 || focusInside) {
+        setHidden(false);
+        anchor = y;
+      } else if (y - anchor > 12) {
+        setHidden(true);
+        anchor = y;
+      } else if (anchor - y > 12) {
+        setHidden(false);
+        anchor = y;
+      } else if ((y > anchor && hiddenRef.current) || (y < anchor && !hiddenRef.current)) {
+        // Still moving the same way as the last change: keep the baseline fresh.
+        anchor = y;
+      }
     };
     const onScroll = () => {
       if (!ticking) {
@@ -126,7 +141,8 @@ export function SiteHeader({
 
   // Contact becomes the pill's call-to-action button on desktop; the other
   // pages sit in the centre group with the gliding indicator.
-  const contact = navLinks.find((l) => l.url === "/contact");
+  // The contact page always lives at /contact, even if it is not in the nav.
+  const contact = navLinks.find((l) => l.url === "/contact") ?? { label: "Contact", url: "/contact" };
   const centreLinks = navLinks.filter((l) => l.url !== "/" && l.url !== "/contact");
   const menuLinks = [{ label: "Home", url: "/" }, ...navLinks.filter((l) => l.url !== "/")];
 
@@ -344,7 +360,7 @@ export function SiteHeader({
                 className="menu-item mt-10"
                 style={{ "--i": menuLinks.length } as React.CSSProperties}
               >
-                {socialLinks.length > 0 && <SocialLinks links={socialLinks} className="-ml-2.5" />}
+                {socialLinks && socialLinks.length > 0 && <SocialLinks links={socialLinks} className="-ml-2.5" />}
               </div>
             </nav>
           </div>
