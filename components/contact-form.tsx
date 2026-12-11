@@ -32,7 +32,7 @@ export function ContactForm() {
         role="status"
         className="rounded-lg border border-indigo/30 bg-indigo-soft p-6 text-ink"
       >
-        <p className="font-display text-lg font-medium">Message sent</p>
+        <p className="font-display text-lg font-semibold">Message sent</p>
         <p className="mt-1 text-sm text-ink">{state.message}</p>
       </div>
     );

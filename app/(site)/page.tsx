@@ -79,7 +79,7 @@ function HighlightTile({ highlight, lead }: { highlight: Highlight; lead?: boole
         </div>
         <h3
           className={cx(
-            "mt-2 font-display font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo",
+            "mt-2 font-display font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo",
             lead ? "text-2xl" : "text-lg",
           )}
         >
@@ -127,7 +127,7 @@ export default async function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <HeroReveal>
             <p className="text-lg font-medium text-muted">{greeting}</p>
-            <h1 className="mt-2 font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl xl:text-7xl">
+            <h1 className="mt-2 font-display text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-6xl xl:text-7xl">
               {author.name}
             </h1>
             {(author.credentials || author.roleTitle) && (
@@ -196,7 +196,7 @@ export default async function HomePage() {
                 <dt className={cx("text-sm leading-snug", i === 0 ? "text-indigo-ink" : "text-muted")}>
                   {stat.label}
                 </dt>
-                <dd className="font-display text-4xl font-medium leading-none tracking-tight text-ink sm:text-5xl">
+                <dd className="font-display text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl">
                   <CountUp value={stat.value} suffix={stat.suffix} />
                 </dd>
               </div>
@@ -271,7 +271,7 @@ export default async function HomePage() {
                         {formatMonthYear(post.publishedAt)}
                       </time>
                       <span>
-                        <span className="block font-display text-xl font-medium tracking-tight text-ink transition-colors group-hover:text-indigo">
+                        <span className="block font-display text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-indigo">
                           {post.title}
                         </span>
                         <span className="mt-1.5 block max-w-2xl text-[0.95rem] leading-relaxed text-muted">
@@ -290,6 +290,39 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ── Closing contact band ─────────────────────────────────────────── */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
+            <div>
+              <h2 className="section-heading text-4xl sm:text-5xl">Work together</h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+                Open to actuarial consulting, AI projects, speaking, workshops, and
+                research collaborations.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:justify-end">
+              <TrackedLink
+                href="/contact"
+                eventName="primary_cta_clicked"
+                eventProperties={{ placement: "homepage_closing" }}
+                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                {settings.primaryCtaLabel}
+                <Arrow />
+              </TrackedLink>
+              {author.email && (
+                <a
+                  href={`mailto:${author.email}`}
+                  className="text-sm font-medium text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+                >
+                  {author.email}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

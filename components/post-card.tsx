@@ -14,7 +14,7 @@ export function PostCard({ post }: { post: Post }) {
         {formatMonthYear(post.publishedAt)}
       </time>
       <div>
-        <h2 className="font-display text-2xl font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
+        <h2 className="font-display text-2xl font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
           {post.title}
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted">{post.excerpt}</p>

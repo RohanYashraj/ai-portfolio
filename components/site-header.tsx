@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import { SocialLinks } from "./social-links";
-import { LocalTime } from "./local-time";
 import { cx } from "@/lib/utils";
 import type { LinkItem, SocialLink } from "@/sanity/lib/types";
 
@@ -15,7 +14,7 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 // Floating "island" header, patterned on recent award-winning portfolios:
 // - desktop: a frosted pill with a gliding active indicator and a contact CTA;
 // - it tucks away while you read down the page and returns on any scroll up;
-// - phones: a full-screen menu with large serif links, socials and local time.
+// - phones: a full-screen menu with large links and social profiles.
 // The phone menu locks the page, keeps focus inside, and closes on Escape,
 // a link tap, a route change, or widening past the md breakpoint.
 export function SiteHeader({
@@ -193,11 +192,11 @@ export function SiteHeader({
             >
               <span
                 aria-hidden
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.95rem] font-medium tracking-tight text-bg transition-transform duration-300 group-hover:-rotate-6"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.95rem] font-semibold tracking-tight text-bg transition-transform duration-300 group-hover:-rotate-6"
               >
                 {initials}
               </span>
-              <span className="min-w-0 truncate font-display text-[1.1rem] font-medium tracking-tight text-ink">
+              <span className="min-w-0 truncate font-display text-[1.1rem] font-semibold tracking-tight text-ink">
                 <span className="sm:hidden">{firstName}</span>
                 <span className="hidden sm:inline md:hidden lg:inline">{fullName}</span>
                 <span className="hidden md:inline lg:hidden">{firstName}</span>
@@ -326,7 +325,7 @@ export function SiteHeader({
                         </span>
                         <span
                           className={cx(
-                            "font-display text-[2.4rem] font-medium leading-none tracking-[-0.02em] transition-colors",
+                            "font-display text-[2.25rem] font-semibold leading-none tracking-[-0.03em] transition-colors",
                             active ? "text-indigo-ink" : "text-ink group-hover:text-indigo",
                           )}
                         >
@@ -342,14 +341,10 @@ export function SiteHeader({
               </ol>
 
               <div
-                className="menu-item mt-10 space-y-5"
+                className="menu-item mt-10"
                 style={{ "--i": menuLinks.length } as React.CSSProperties}
               >
                 {socialLinks.length > 0 && <SocialLinks links={socialLinks} className="-ml-2.5" />}
-                <p className="flex items-center gap-2 text-sm text-muted">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-indigo" />
-                  India · <LocalTime />
-                </p>
               </div>
             </nav>
           </div>

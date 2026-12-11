@@ -85,7 +85,7 @@ export default async function PostPage({
         <span className="tnum">{minutes} min read</span>
       </div>
 
-      <h1 className="mt-4 font-display text-4xl font-medium leading-[1.1] tracking-tight text-ink sm:text-5xl">
+      <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
         {post.title}
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-muted">{post.excerpt}</p>
@@ -129,7 +129,7 @@ export default async function PostPage({
                   href={`/blog/${rp.slug}`}
                   className="group block"
                 >
-                  <h3 className="font-display text-lg font-medium text-ink transition-colors group-hover:text-indigo">
+                  <h3 className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-indigo">
                     {rp.title}
                   </h3>
                   <p className="text-sm text-muted">{rp.excerpt}</p>

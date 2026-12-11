@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* ── Design tokens ──────────────────────────────────────────────────────────
-   Editorial Minimal (2026 refresh): warm paper neutrals, an editorial serif for
-   headings (Newsreader) over a clean grotesk for reading and UI (Geist), one
+   Professional Minimal (2026 refresh): warm paper neutrals, one sans family
+   (Inter, with optical sizing) for headings, reading and UI, one
    deep-blue accent, hairline dividers, soft shadows, generous whitespace.
    NOTE: the accent variable is historically named `--indigo`; it is the single
    locked cool-blue accent for the whole page.
@@ -32,8 +32,8 @@
   --color-slate: var(--muted);
   --color-wash: var(--indigo-soft);
 
-  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius: 1rem;
@@ -109,7 +109,7 @@ a {
 h1, h2, h3, h4 { text-wrap: balance; }
 p, li, dd, figcaption { text-wrap: pretty; }
 
-/* Serif headings read best with a touch of optical sizing and no faux bold. */
+/* Display sizes use Inter's optical-size axis; never fake bold weights. */
 .font-display, .section-heading, .prose h2, .prose h3 {
   font-optical-sizing: auto;
   font-synthesis: none;
@@ -137,8 +137,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
 /* Clean grotesk section heading — near-black, sentence case. */
 .section-heading {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--ink);
   line-height: 1.08;
 }
@@ -191,7 +191,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .prose > * + * { margin-top: 1.15rem; }
 .prose h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.85rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -199,7 +199,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 .prose h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.4rem;
   margin-top: 1.8rem;
 }
@@ -354,31 +354,4 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .menu-item {
   animation: menu-item-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(60ms + var(--i, 0) * 45ms);
-}
-
-/* Footer wordmark: the name set huge, clipped to the footer's width. */
-.footer-wordmark {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 0.82;
-  font-size: clamp(2.25rem, 8.4vw, 7.5rem);
-  white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(180deg, var(--ink) 30%, color-mix(in srgb, var(--ink) 18%, transparent));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-/* Underline that draws in from the left on hover or focus. */
-.link-draw {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 280ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease;
-}
-.link-draw:hover,
-.link-draw:focus-visible {
-  background-size: 100% 1px;
 }
