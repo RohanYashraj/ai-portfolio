@@ -42,6 +42,13 @@ export function SiteHeader({
     const prevOverflow = root.style.overflow;
     root.style.overflow = "hidden";
 
+    // Hide the dimmed page from keyboard and screen readers while the sheet
+    // is open; only the header (and its menu) stays reachable.
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>("body > *:not(script), #main, footer"),
+    ).filter((el) => !el.contains(shellRef.current) && !shellRef.current?.contains(el));
+    background.forEach((el) => el.setAttribute("inert", ""));
+
     const firstLink = shellRef.current?.querySelector<HTMLElement>("#mobile-nav a");
     firstLink?.focus({ preventScroll: true });
 
@@ -67,13 +74,14 @@ export function SiteHeader({
       }
     };
 
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 48rem)");
     const onWiden = (e: MediaQueryListEvent) => e.matches && close();
 
     document.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onWiden);
     return () => {
       root.style.overflow = prevOverflow;
+      background.forEach((el) => el.removeAttribute("inert"));
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onWiden);
     };
@@ -105,7 +113,7 @@ export function SiteHeader({
       {open && (
         <div
           aria-hidden
-          onClick={() => close()}
+          onClick={() => close(true)}
           className="menu-backdrop fixed inset-0 bg-ink/25 backdrop-blur-[2px] md:hidden"
         />
       )}
@@ -184,7 +192,7 @@ export function SiteHeader({
             className="menu-sheet absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-[1.5rem] border border-line bg-surface p-2 shadow-[var(--shadow-float)] md:hidden"
           >
             <ul>
-              {[{ label: "Home", url: "/" }, ...navLinks].map((link) => {
+              {[{ label: "Home", url: "/" }, ...navLinks.filter((l) => l.url !== "/")].map((link) => {
                 const active = isActive(link.url);
                 return (
                   <li key={link.url}>
