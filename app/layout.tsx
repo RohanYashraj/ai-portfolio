@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { draftMode } from "next/headers";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { SanityLive } from "@/sanity/lib/live";
 import { isSanityConfigured } from "@/sanity/env";
@@ -17,6 +17,13 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
   axes: ["opsz"],
+});
+// Newsreader: serif used only for the name in the header.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-newsreader",
+  display: "swap",
 });
 // Geist Mono — sparse mono meta labels and code (variable font).
 const geistMono = Geist_Mono({
@@ -84,7 +91,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Analytics />

@@ -12,7 +12,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // Floating "island" header, patterned on recent award-winning portfolios:
-// - desktop: a frosted pill with a gliding active indicator and a contact CTA;
+// - desktop: the serif name, a gliding active indicator and a contact CTA;
 // - it tucks away while you read down the page and returns on any scroll up;
 // - phones: a full-screen menu with large links and social profiles.
 // The phone menu locks the page, keeps focus inside, and closes on Escape,
@@ -148,12 +148,6 @@ export function SiteHeader({
 
   const fullName = siteTitle.replace(/^Dr\.?\s+/i, "");
   const firstName = fullName.split(" ")[0];
-  const initials = fullName
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
 
   // Gliding indicator: follows the hovered link, rests on the current page.
   const navRef = useRef<HTMLElement>(null);
@@ -200,23 +194,14 @@ export function SiteHeader({
                 : "border-line/70 bg-surface/60 shadow-none",
           )}
         >
-          <div className="flex h-14 items-center justify-between gap-3 pl-2 pr-2">
+          <div className="flex h-14 items-center justify-between gap-3 pl-5 pr-2 sm:pl-6">
             <Link
               href="/"
-              aria-label={`${fullName}, home`}
-              className="group flex min-w-0 items-center gap-2.5 rounded-full pr-2"
+              className="min-w-0 truncate font-wordmark text-[1.15rem] font-medium tracking-tight text-ink"
             >
-              <span
-                aria-hidden
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.95rem] font-semibold tracking-tight text-bg transition-transform duration-300 group-hover:-rotate-6"
-              >
-                {initials}
-              </span>
-              <span className="min-w-0 truncate font-display text-[1.1rem] font-semibold tracking-tight text-ink">
-                <span className="sm:hidden">{firstName}</span>
-                <span className="hidden sm:inline md:hidden lg:inline">{fullName}</span>
-                <span className="hidden md:inline lg:hidden">{firstName}</span>
-              </span>
+              <span className="sm:hidden">{firstName}</span>
+              <span className="hidden sm:inline md:hidden lg:inline">{fullName}</span>
+              <span className="hidden md:inline lg:hidden">{firstName}</span>
             </Link>
 
             <nav
