@@ -15,7 +15,11 @@ export default async function SiteLayout({
     <>
       {/* Sitewide identity graph (WebSite + Person) — every public page carries it. */}
       <JsonLd data={identityLd(author)} />
-      <SiteHeader siteTitle={settings.siteTitle} navLinks={settings.navLinks} />
+      <SiteHeader
+        siteTitle={settings.siteTitle}
+        navLinks={settings.navLinks}
+        socialLinks={settings.socialLinks}
+      />
       <main id="main" className="flex-1">
         <ViewTransition>{children}</ViewTransition>
       </main>

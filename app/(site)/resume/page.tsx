@@ -212,7 +212,7 @@ export default async function ResumePage() {
               <ol className="space-y-10">
                 {resume.experience.map((x) => (
                   <Entry key={x._id} period={span(x.start, x.end)}>
-                    <h3 className="font-display text-lg font-medium tracking-tight text-ink">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
                       {x.role}
                     </h3>
                     <p className="mt-0.5 text-[0.95rem] text-muted">
@@ -236,7 +236,7 @@ export default async function ResumePage() {
               <ul className="space-y-8">
                 {resume.education.map((e) => (
                   <Entry key={e._id} period={span(e.start, e.end)}>
-                    <h3 className="font-display text-lg font-medium tracking-tight text-ink">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
                       {e.qualification}
                     </h3>
                     <p className="mt-0.5 text-[0.95rem] text-muted">

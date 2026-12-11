@@ -79,7 +79,7 @@ function HighlightTile({ highlight, lead }: { highlight: Highlight; lead?: boole
         </div>
         <h3
           className={cx(
-            "mt-2 font-display font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo",
+            "mt-2 font-display font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo",
             lead ? "text-2xl" : "text-lg",
           )}
         >
@@ -127,7 +127,7 @@ export default async function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <HeroReveal>
             <p className="text-lg font-medium text-muted">{greeting}</p>
-            <h1 className="mt-2 font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl xl:text-7xl">
+            <h1 className="mt-2 font-display text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-6xl xl:text-7xl">
               {author.name}
             </h1>
             {(author.credentials || author.roleTitle) && (
@@ -196,7 +196,7 @@ export default async function HomePage() {
                 <dt className={cx("text-sm leading-snug", i === 0 ? "text-indigo-ink" : "text-muted")}>
                   {stat.label}
                 </dt>
-                <dd className="font-display text-4xl font-medium leading-none tracking-tight text-ink sm:text-5xl">
+                <dd className="font-display text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl">
                   <CountUp value={stat.value} suffix={stat.suffix} />
                 </dd>
               </div>
@@ -271,7 +271,7 @@ export default async function HomePage() {
                         {formatMonthYear(post.publishedAt)}
                       </time>
                       <span>
-                        <span className="block font-display text-xl font-medium tracking-tight text-ink transition-colors group-hover:text-indigo">
+                        <span className="block font-display text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-indigo">
                           {post.title}
                         </span>
                         <span className="mt-1.5 block max-w-2xl text-[0.95rem] leading-relaxed text-muted">

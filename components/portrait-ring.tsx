@@ -9,7 +9,7 @@ export function PortraitRing({ image, alt }: { image: unknown; alt?: string }) {
         alt={alt}
         fill
         priority
-        sizes="(max-width: 640px) 264px, 440px"
+        sizes="(max-width: 639px) 264px, (max-width: 1023px) 360px, 440px"
         className="object-cover"
       />
     </div>

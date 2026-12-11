@@ -31,7 +31,7 @@ export function HighlightCard({ highlight }: { highlight: Highlight }) {
             {formatMonthYear(highlight.date)}
           </time>
         </div>
-        <h3 className="font-display text-lg font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
+        <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo">
           {highlight.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
