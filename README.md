@@ -97,6 +97,19 @@ Keep source files under ~2–3 MB (JPG or PNG); the CDN handles final optimizati
 and format conversion. **The highlight cover is the one to get right — 3:2, ~1600 px
 wide** — since it appears both on the cards grid and at the top of each detail page.
 
+### Adding a batch of new activities
+
+New entries can be generated as NDJSON and imported without touching anything
+already edited in the Studio. `scripts/gen-2026-activities.mjs` is the 2026 batch:
+
+```bash
+node scripts/gen-2026-activities.mjs   # writes sanity/activities-2026.ndjson
+npx sanity dataset import sanity/activities-2026.ndjson production --missing
+```
+
+`--missing` only creates documents whose `_id` doesn't exist yet. Upload a cover
+for each new highlight in the Studio afterwards.
+
 The seed content uses real facts plus clearly marked `[placeholders]`
 (e.g. `[University]`, `[Paper title 1]`) — replace those as details are confirmed.
 The **Workshops led** and **Conference talks** stat values are placeholder counts —
