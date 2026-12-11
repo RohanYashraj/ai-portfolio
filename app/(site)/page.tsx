@@ -290,39 +290,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ── Closing contact band ─────────────────────────────────────────── */}
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-          <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
-            <div>
-              <h2 className="section-heading text-4xl sm:text-5xl">Work together</h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                Open to actuarial consulting, AI projects, speaking, workshops, and
-                research collaborations.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:justify-end">
-              <TrackedLink
-                href="/contact"
-                eventName="primary_cta_clicked"
-                eventProperties={{ placement: "homepage_closing" }}
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0"
-              >
-                {settings.primaryCtaLabel}
-                <Arrow />
-              </TrackedLink>
-              {author.email && (
-                <a
-                  href={`mailto:${author.email}`}
-                  className="text-sm font-medium text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
-                >
-                  {author.email}
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

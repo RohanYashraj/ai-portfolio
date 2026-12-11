@@ -1,27 +1,36 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
+import { SocialLinks } from "./social-links";
+import { LocalTime } from "./local-time";
 import { cx } from "@/lib/utils";
-import type { LinkItem } from "@/sanity/lib/types";
+import type { LinkItem, SocialLink } from "@/sanity/lib/types";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-// Floating "island" header: a frosted pill detached from the viewport edges.
-// On phones the links live in a dropdown sheet that overlays the page (it never
-// pushes content down), dims and locks the page behind it, and closes on
-// Escape, a tap outside, a route change, or widening past the md breakpoint.
+// Floating "island" header, patterned on recent award-winning portfolios:
+// - desktop: a frosted pill with a gliding active indicator and a contact CTA;
+// - it tucks away while you read down the page and returns on any scroll up;
+// - phones: a full-screen menu with large serif links, socials and local time.
+// The phone menu locks the page, keeps focus inside, and closes on Escape,
+// a link tap, a route change, or widening past the md breakpoint.
 export function SiteHeader({
   siteTitle,
   navLinks,
+  socialLinks = [],
 }: {
   siteTitle: string;
   navLinks: LinkItem[];
+  socialLinks?: SocialLink[];
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -30,20 +39,46 @@ export function SiteHeader({
     if (restoreFocus) toggleRef.current?.focus();
   }, []);
 
-  // Close the mobile menu whenever the route changes.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the menu and reveal the header whenever the route changes.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOpen(false);
+    setHidden(false);
+  }, [pathname]);
 
-  // While open: lock page scroll, move focus into the menu, keep Tab inside the
-  // header, close on Escape, and close if the viewport grows to desktop width.
+  // Hide on scroll down, show on scroll up. Small movements are ignored so
+  // the header doesn't flicker, and it always shows near the top of the page.
+  useEffect(() => {
+    let last = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y < 96) setHidden(false);
+      else if (y - last > 6) setHidden(true);
+      else if (last - y > 6) setHidden(false);
+      last = y;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // While the phone menu is open: lock scroll, make the page inert, move focus
+  // in, trap Tab inside the header, close on Escape or on widening to desktop.
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
     const prevOverflow = root.style.overflow;
     root.style.overflow = "hidden";
 
-    // Hide the dimmed page from keyboard and screen readers while the sheet
-    // is open; only the header (and its menu) stays reachable.
     const background = Array.from(
       document.querySelectorAll<HTMLElement>("body > *:not(script), #main, footer"),
     ).filter((el) => !el.contains(shellRef.current) && !shellRef.current?.contains(el));
@@ -90,68 +125,149 @@ export function SiteHeader({
   const isActive = (url: string) =>
     url === "/" ? pathname === "/" : pathname.startsWith(url);
 
-  // Wordmark: the name without the honorific. Phones get the short form so the
-  // pill never crowds the two icon buttons.
+  // Contact becomes the pill's call-to-action button on desktop; the other
+  // pages sit in the centre group with the gliding indicator.
+  const contact = navLinks.find((l) => l.url === "/contact");
+  const centreLinks = navLinks.filter((l) => l.url !== "/" && l.url !== "/contact");
+  const menuLinks = [{ label: "Home", url: "/" }, ...navLinks.filter((l) => l.url !== "/")];
+
   const fullName = siteTitle.replace(/^Dr\.?\s+/i, "");
   const firstName = fullName.split(" ")[0];
+  const initials = fullName
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("");
+
+  // Gliding indicator: follows the hovered link, rests on the current page.
+  const navRef = useRef<HTMLElement>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const activeIndex = centreLinks.findIndex((l) => isActive(l.url));
+  const target = hovered ?? (activeIndex >= 0 ? activeIndex : null);
+
+  useIsoLayoutEffect(() => {
+    const measure = () => {
+      const el = target === null ? null : linkRefs.current[target];
+      setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [target, pathname]);
+
+  const showIsland = open || !hidden;
 
   return (
     <header
-      className="sticky top-0 z-40 px-3 pt-3 sm:px-5"
-      // Keep the header still while page content crossfades.
+      className="pointer-events-none sticky top-0 z-40 px-3 pt-3 sm:px-5"
       style={{ viewTransitionName: "site-header" }}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-5 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"
+        className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-5 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"
       >
         Skip to content
       </a>
 
-      {/* Dimmed backdrop behind the open mobile menu. Lives outside the frosted
-          pill: backdrop-filter would otherwise trap this fixed layer inside it. */}
-      {open && (
-        <div
-          aria-hidden
-          onClick={() => close(true)}
-          className="menu-backdrop fixed inset-0 bg-ink/25 backdrop-blur-[2px] md:hidden"
-        />
-      )}
-
       <div ref={shellRef} className="relative mx-auto max-w-6xl">
-        <div className="rounded-[1.75rem] border border-line bg-surface/80 shadow-[var(--shadow-float)] backdrop-blur-xl backdrop-saturate-150">
-          <div className="flex h-14 items-center justify-between gap-3 pl-5 pr-2 sm:pl-6">
+        <div
+          data-hidden={showIsland ? "false" : "true"}
+          onFocusCapture={() => setHidden(false)}
+          className={cx(
+            "header-island pointer-events-auto relative z-10 rounded-full border backdrop-blur-xl backdrop-saturate-150",
+            open
+              ? "border-transparent bg-transparent shadow-none backdrop-blur-none"
+              : scrolled
+                ? "border-line bg-surface/80 shadow-[var(--shadow-float)]"
+                : "border-line/70 bg-surface/60 shadow-none",
+          )}
+        >
+          <div className="flex h-14 items-center justify-between gap-3 pl-2 pr-2">
             <Link
               href="/"
-              className="min-w-0 truncate font-display text-[1.15rem] font-medium tracking-tight text-ink"
+              aria-label={`${fullName}, home`}
+              className="group flex min-w-0 items-center gap-2.5 rounded-full pr-2"
             >
-              <span className="sm:hidden">{firstName}</span>
-              <span className="hidden sm:inline md:hidden lg:inline">{fullName}</span>
-              <span className="hidden md:inline lg:hidden">{firstName}</span>
+              <span
+                aria-hidden
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.95rem] font-medium tracking-tight text-bg transition-transform duration-300 group-hover:-rotate-6"
+              >
+                {initials}
+              </span>
+              <span className="min-w-0 truncate font-display text-[1.1rem] font-medium tracking-tight text-ink">
+                <span className="sm:hidden">{firstName}</span>
+                <span className="hidden sm:inline md:hidden lg:inline">{fullName}</span>
+                <span className="hidden md:inline lg:hidden">{firstName}</span>
+              </span>
             </Link>
 
-            <div className="flex shrink-0 items-center gap-1">
-              <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
-                {navLinks.map((link) => {
-                  const active = isActive(link.url);
-                  return (
-                    <Link
-                      key={link.url}
-                      href={link.url}
-                      aria-current={active ? "page" : undefined}
-                      className={cx(
-                        "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                        active ? "bg-surface-2 text-ink" : "text-muted hover:text-ink",
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
-              </nav>
+            <nav
+              ref={navRef}
+              aria-label="Primary"
+              onMouseLeave={() => setHovered(null)}
+              className="relative hidden items-center md:flex"
+            >
+              <span
+                aria-hidden
+                className="nav-indicator absolute left-0 top-1/2 h-9 rounded-full bg-surface-2"
+                style={{
+                  width: pill?.w ?? 0,
+                  transform: `translate(${pill?.x ?? 0}px, -50%)`,
+                  opacity: pill ? 1 : 0,
+                }}
+              />
+              {centreLinks.map((link, i) => {
+                const active = isActive(link.url);
+                return (
+                  <Link
+                    key={link.url}
+                    ref={(el) => {
+                      linkRefs.current[i] = el;
+                    }}
+                    href={link.url}
+                    aria-current={active ? "page" : undefined}
+                    onMouseEnter={() => setHovered(i)}
+                    onFocus={() => setHovered(i)}
+                    onBlur={() => setHovered(null)}
+                    className={cx(
+                      "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                      active || hovered === i ? "text-ink" : "text-muted",
+                    )}
+                  >
+                    {link.label}
+                    {active && (
+                      <span
+                        aria-hidden
+                        className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-indigo"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
 
-              <span aria-hidden className="mx-1.5 hidden h-5 w-px bg-line md:block" />
+            <div className="flex shrink-0 items-center gap-1">
               <ThemeToggle />
+              {contact && (
+                <Link
+                  href={contact.url}
+                  aria-current={isActive(contact.url) ? "page" : undefined}
+                  className="btn-primary group ml-1 hidden h-10 items-center gap-2 rounded-full pl-4 pr-3 text-sm font-semibold md:inline-flex"
+                >
+                  Let&rsquo;s talk
+                  <span
+                    aria-hidden
+                    className="grid h-6 w-6 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </Link>
+              )}
 
               <button
                 ref={toggleRef}
@@ -160,20 +276,17 @@ export function SiteHeader({
                 aria-expanded={open}
                 aria-controls="mobile-nav"
                 onClick={() => setOpen((v) => !v)}
-                className={cx(
-                  "grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface-2 md:hidden",
-                  open && "bg-surface-2",
-                )}
+                className="grid h-11 w-11 place-items-center rounded-full bg-ink text-bg transition-transform active:scale-95 md:hidden"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path
-                    d={open ? "M6 6l12 12" : "M4 8h16"}
+                    d={open ? "M6 6l12 12" : "M4 9h16"}
                     stroke="currentColor"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                   />
                   <path
-                    d={open ? "M18 6 6 18" : "M4 16h16"}
+                    d={open ? "M18 6 6 18" : "M8 15h12"}
                     stroke="currentColor"
                     strokeWidth="1.8"
                     strokeLinecap="round"
@@ -184,39 +297,62 @@ export function SiteHeader({
           </div>
         </div>
 
-        {/* Mobile menu sheet: overlays the page instead of growing the header. */}
+        {/* Full-screen phone menu. It sits outside the frosted pill because a
+            backdrop-filter or transform there would trap this fixed layer. */}
         {open && (
-          <nav
-            id="mobile-nav"
-            aria-label="Mobile"
-            className="menu-sheet absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-[1.5rem] border border-line bg-surface p-2 shadow-[var(--shadow-float)] md:hidden"
-          >
-            <ul>
-              {[{ label: "Home", url: "/" }, ...navLinks.filter((l) => l.url !== "/")].map((link) => {
-                const active = isActive(link.url);
-                return (
-                  <li key={link.url}>
-                    <Link
-                      href={link.url}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => close()}
-                      className={cx(
-                        "flex min-h-12 items-center justify-between rounded-2xl px-4 text-[1.05rem] font-medium transition-colors",
-                        active
-                          ? "bg-indigo-soft text-indigo-ink"
-                          : "text-ink hover:bg-surface-2",
-                      )}
+          <div className="menu-overlay pointer-events-auto fixed inset-0 bg-bg md:hidden">
+            <nav
+              id="mobile-nav"
+              aria-label="Mobile"
+              className="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pb-8 pt-24"
+            >
+              <ol className="flex-1">
+                {menuLinks.map((link, i) => {
+                  const active = isActive(link.url);
+                  return (
+                    <li
+                      key={link.url}
+                      className="menu-item border-b border-line"
+                      style={{ "--i": i } as React.CSSProperties}
                     >
-                      {link.label}
-                      {active && (
-                        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-indigo" />
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+                      <Link
+                        href={link.url}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => close()}
+                        className="group flex items-baseline gap-4 py-4"
+                      >
+                        <span aria-hidden className="tnum w-6 text-xs text-muted">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                          className={cx(
+                            "font-display text-[2.4rem] font-medium leading-none tracking-[-0.02em] transition-colors",
+                            active ? "text-indigo-ink" : "text-ink group-hover:text-indigo",
+                          )}
+                        >
+                          {link.label}
+                        </span>
+                        {active && (
+                          <span aria-hidden className="ml-auto h-2 w-2 self-center rounded-full bg-indigo" />
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <div
+                className="menu-item mt-10 space-y-5"
+                style={{ "--i": menuLinks.length } as React.CSSProperties}
+              >
+                {socialLinks.length > 0 && <SocialLinks links={socialLinks} className="-ml-2.5" />}
+                <p className="flex items-center gap-2 text-sm text-muted">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-indigo" />
+                  India · <LocalTime />
+                </p>
+              </div>
+            </nav>
+          </div>
         )}
       </div>
     </header>
