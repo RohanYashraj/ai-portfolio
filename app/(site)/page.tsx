@@ -53,7 +53,7 @@ function HighlightTile({ highlight, lead }: { highlight: Highlight; lead?: boole
       href={`/highlights/${highlight.slug}`}
       eventName="highlight_opened"
       eventProperties={{ highlight_category: highlight.category, placement: "homepage" }}
-      className="card group flex h-full flex-col overflow-hidden transition-colors duration-200 hover:border-indigo/40"
+      className="card card-link group flex h-full flex-col overflow-hidden"
     >
       <ViewTransition name={`highlight-${highlight.slug}`} share="morph">
         <div
@@ -79,7 +79,7 @@ function HighlightTile({ highlight, lead }: { highlight: Highlight; lead?: boole
         </div>
         <h3
           className={cx(
-            "mt-2 font-display font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo",
+            "mt-2 font-display font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-indigo",
             lead ? "text-2xl" : "text-lg",
           )}
         >
@@ -127,7 +127,7 @@ export default async function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <HeroReveal>
             <p className="text-lg font-medium text-muted">{greeting}</p>
-            <h1 className="mt-2 font-display text-5xl font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl xl:text-7xl">
+            <h1 className="mt-2 font-display text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl xl:text-7xl">
               {author.name}
             </h1>
             {(author.credentials || author.roleTitle) && (
@@ -180,21 +180,23 @@ export default async function HomePage() {
 
       {/* ── Stats strip ──────────────────────────────────────────────────── */}
       {stats.length > 0 && (
-        <section aria-label="At a glance" className="border-y border-line bg-surface">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 md:grid-cols-4">
+        <section aria-label="At a glance" className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          {/* Bento tiles: one card per figure, the first tinted as the lead. */}
+          <dl className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
             {stats.map((stat, i) => (
               <div
                 key={stat._id}
                 className={cx(
-                  "flex flex-col-reverse gap-1.5 py-8 pr-4 md:py-10",
-                  // Hairline dividers between bays; first column of each row has none.
-                  i % 2 === 1 && "border-l border-line pl-6 md:pl-8",
-                  i % 2 === 0 && i > 0 && "md:border-l md:border-line md:pl-8",
-                  i >= 2 && "border-t border-line md:border-t-0",
+                  "flex flex-col-reverse justify-end gap-2 rounded-[var(--radius)] border p-5 sm:p-6",
+                  i === 0
+                    ? "border-transparent bg-indigo-soft"
+                    : "border-line bg-surface shadow-[var(--shadow-card)]",
                 )}
               >
-                <dt className="text-sm text-muted">{stat.label}</dt>
-                <dd className="font-display text-4xl font-semibold leading-none tracking-tight text-ink sm:text-5xl">
+                <dt className={cx("text-sm leading-snug", i === 0 ? "text-indigo-ink" : "text-muted")}>
+                  {stat.label}
+                </dt>
+                <dd className="font-display text-4xl font-medium leading-none tracking-tight text-ink sm:text-5xl">
                   <CountUp value={stat.value} suffix={stat.suffix} />
                 </dd>
               </div>

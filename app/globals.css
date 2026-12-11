@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* ── Design tokens ──────────────────────────────────────────────────────────
-   Swiss Minimal (Apple-clean): off-white + off-black, one cool accent, hairline
-   dividers, soft blurred shadows, generous whitespace, no flourishes.
+   Editorial Minimal (2026 refresh): warm paper neutrals, an editorial serif for
+   headings (Newsreader) over a clean grotesk for reading and UI (Geist), one
+   deep-blue accent, hairline dividers, soft shadows, generous whitespace.
    NOTE: the accent variable is historically named `--indigo`; it is the single
    locked cool-blue accent for the whole page.
 
@@ -31,7 +32,7 @@
   --color-slate: var(--muted);
   --color-wash: var(--indigo-soft);
 
-  --font-display: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -39,37 +40,41 @@
 }
 
 :root {
-  /* Light: cool professional neutrals, one deep corporate blue. */
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --ink: #15171c;
-  --muted: #5c6370;
-  --indigo: #2453c9;
-  --indigo-ink: #1b43a8;
-  --indigo-soft: #e9effc;
-  --indigo-solid: #2453c9;
-  --line: #e2e5ea;
-  --outline: #e2e5ea;
-  --shadow-card: 0 1px 2px rgb(21 23 28 / 0.05), 0 8px 24px rgb(21 23 28 / 0.06);
-  --shadow-float: 0 1px 2px rgb(21 23 28 / 0.04), 0 10px 30px rgb(21 23 28 / 0.08);
+  /* Light: warm paper neutrals (earthier than pure grey), one deep blue.
+     Text pairs meet WCAG AA: ink 16.7:1, muted 6.2:1, accent 6.5:1 on --bg. */
+  --bg: #f8f7f3;
+  --surface: #fffefb;
+  --surface-2: #f0eee8;
+  --ink: #16171b;
+  --muted: #595c64;
+  --indigo: #2150c4;
+  --indigo-ink: #1a41a3;
+  --indigo-soft: #e8eefb;
+  --indigo-solid: #2150c4;
+  --line: #e3e0d8;
+  --outline: #e3e0d8;
+  --shadow-card: 0 1px 2px rgb(22 23 27 / 0.04), 0 8px 24px rgb(22 23 27 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(22 23 27 / 0.05), 0 16px 40px rgb(22 23 27 / 0.09);
+  --shadow-float: 0 1px 2px rgb(22 23 27 / 0.04), 0 10px 30px rgb(22 23 27 / 0.08);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  /* Dark: soft slate rather than near-black, so long reads are easier. */
-  --bg: #17191e;
-  --surface: #1e2127;
-  --surface-2: #262a31;
-  --ink: #e6e8ec;
-  --muted: #9aa1ad;
-  --indigo: #7ea3ff;
-  --indigo-ink: #a3bdff;
-  --indigo-soft: #212c45;
+  /* Dark: warm charcoal rather than near-black, so long reads are easier.
+     Re-checked for contrast: ink 14.9:1, muted 7.0:1, accent 7.8:1 on --bg. */
+  --bg: #161615;
+  --surface: #1e1e1c;
+  --surface-2: #272725;
+  --ink: #ebe9e4;
+  --muted: #a3a19b;
+  --indigo: #86a8ff;
+  --indigo-ink: #a8c0ff;
+  --indigo-soft: #1f2840;
   --indigo-solid: #3a64d8;
-  --line: #2d3139;
-  --outline: #2d3139;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.25);
+  --line: #31302d;
+  --outline: #31302d;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.35);
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
@@ -100,6 +105,16 @@ a {
   text-decoration: none;
 }
 
+/* Better line breaks: balanced headings, no orphaned last words in copy. */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
+
+/* Serif headings read best with a touch of optical sizing and no faux bold. */
+.font-display, .section-heading, .prose h2, .prose h3 {
+  font-optical-sizing: auto;
+  font-synthesis: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--indigo);
   outline-offset: 2px;
@@ -122,10 +137,10 @@ a {
 /* Clean grotesk section heading — near-black, sentence case. */
 .section-heading {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--ink);
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 /* ── Primary button — flat, solid accent, white text. ───────────────────── */
@@ -146,6 +161,26 @@ a {
   box-shadow: var(--shadow-card);
 }
 
+/* Clickable cards lift slightly on hover (transform + shadow only, so no
+   layout shift) and show a clear ring for keyboard users. */
+.card-link {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+@media (hover: hover) {
+  .card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in srgb, var(--indigo) 35%, var(--line));
+  }
+}
+.card-link:focus-visible {
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
 /* ── Prose (Portable Text) ──────────────────────────────────────────────── */
 .prose {
   color: var(--ink);
@@ -156,16 +191,16 @@ a {
 .prose > * + * { margin-top: 1.15rem; }
 .prose h2 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.7rem;
+  font-weight: 500;
+  font-size: 1.85rem;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin-top: 2.4rem;
 }
 .prose h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.3rem;
+  font-weight: 500;
+  font-size: 1.4rem;
   margin-top: 1.8rem;
 }
 .prose a {

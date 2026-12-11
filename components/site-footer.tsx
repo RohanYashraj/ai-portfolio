@@ -10,7 +10,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
     <footer className="mt-auto border-t border-line bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
-          <p className="font-display text-lg font-semibold tracking-tight text-ink">
+          <p className="font-display text-lg font-medium tracking-tight text-ink">
             {settings.siteTitle}
           </p>
           {settings.footerNote && (
